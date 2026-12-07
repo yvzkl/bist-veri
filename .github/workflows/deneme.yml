@@ -13,5 +13,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --upgrade "yfinance>=1.8,<2"
+      - run: python3 teshis.py
       - run: mkdir -p /tmp/d && python3 bist_cek.py /tmp/d/bist-veri.txt
       - run: head -7 /tmp/d/bist-veri.txt && grep -c '^#' /tmp/d/bist-veri.txt && head -4 /tmp/d/makro-gunluk.txt && grep -A3 '^#US_NVDA' /tmp/d/bist-veri.txt && grep -A3 '^#KR_BTC-USD' /tmp/d/bist-veri.txt
