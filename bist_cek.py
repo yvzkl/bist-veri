@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-# Piyasa günlük veri çekici v4 — Yatırım Ajanı için
+# Piyasa günlük veri çekici v5 — Yatırım Ajanı için
+# v5 (07.12.2026): ABD'de 23/5 işlem başladı (Nasdaq, NYSE Arca, Cboe EDGX, MEMX ve 24X'te New York 21:00–04:00
+#     gece seansı). Motor, ölçüm ve tahmin defteri yalnızca normal seansın (09:30–16:00) açılış ve kapanışını kullanır.
+#     Koruma: son 3 kapanmış günde ABD günlük çubuğunun açılışı, normal seansın ilk saatlik çubuğunun (09:30) açılışıyla
+#     karşılaştırılır; %0,5'ten büyük fark dosyanın "uyari;" satırına yazılır (Yahoo'nun günlük çubuğu gece seansını
+#     içermeye başlarsa burada görünür). İş akışı ayrıca 'tetik' dalına gelen push ile de çalışır (sabah veri tazeleme).
 # Havuz: BIST 100 (1 Ekim–31 Aralık 2026 dönemi) + 30 ABD hissesi + 15 kripto.
 # Kaynak: Yahoo Finance (yfinance), günlük OHLCV; motor.py'nin okuduğu veri.txt biçiminde yazar.
 # v4: fiyatlar bölünme VE temettüye göre düzeltilmiştir (auto_adjust=True; geçmiş veriyle aynı politika), 1 yıllık;
@@ -124,6 +129,39 @@ def saatlikten(df, utc_gun=False):
     return out
 
 
+ACILIS_ESIK = 0.005  # günlük açılış ile 09:30 saatlik açılış arasındaki izin verilen fark (%0,5)
+
+
+def acilis_denetimi(GD, kesim, gun_sayisi=3):
+    """23/5 koruması (07.12.2026): ABD günlük çubuğunun açılışı, normal seansın ilk saatlik çubuğunun (09:30 New York)
+    açılışıyla aynı olmalı. Döner: (denetlenen varlık sayısı, ['KOD tarih +x.x%', ...])."""
+    try:
+        SD = indir(US, period="5d", interval="1h", prepost=False)
+    except Exception as e:  # denetim hiçbir zaman veri yazımını engellemez
+        print("acilis denetimi yapilamadi:", e)
+        return 0, []
+    say, fark = 0, []
+    for kod in US:
+        df = SD.get(kod)
+        G = gunluk(GD.get(kod))
+        if df is None or df.empty or not G:
+            continue
+        df = df[df["Open"] == df["Open"]]
+        if getattr(df.index, "tz", None) is not None:
+            df = df.tz_convert(NY)
+        ilk = {ts.strftime("%Y-%m-%d"): float(o) for ts, o in zip(df.index, df["Open"])
+               if ts.hour == 9 and ts.minute == 30}
+        gunler = sorted((d for d in G if d <= kesim and d in ilk), reverse=True)[:gun_sayisi]
+        if not gunler:
+            continue
+        say += 1
+        for d in gunler:
+            a, h = float(G[d][0]), ilk[d]
+            if h > 0 and abs(a / h - 1) > ACILIS_ESIK:
+                fark.append("%s %s %+.1f%%" % (kod, d, 100 * (a / h - 1)))
+    return say, fark
+
+
 def blok(anahtar, G, kesim):
     gunler = sorted((d for d in G if d <= kesim), reverse=True)  # en yeni gün üstte
     if not gunler:
@@ -139,7 +177,7 @@ def main():
     cikti = sys.argv[1] if len(sys.argv) > 1 else "bist-veri.txt"
     simdi = datetime.datetime.now(datetime.timezone.utc)
     K = {m: d.isoformat() for m, d in kesimler(simdi).items()}
-    bloklar, hatalar, doldurulan = [], [], []
+    bloklar, hatalar, doldurulan, uyari = [], [], [], []
 
     # BIST: günlük + eksik kapanmış günler için saatlik
     yb = [k + ".IS" for k in BIST]
@@ -160,6 +198,14 @@ def main():
         G = gunluk(GD.get(kod))
         b = blok("US_" + kod, G, K["US"]) if G else None
         (bloklar.append(b) if b else hatalar.append("US_" + kod))
+    say, fark = acilis_denetimi(GD, K["US"])
+    if not say:
+        uyari.append("ABD acilis denetimi yapilamadi (saatlik veri yok)")
+    elif fark:
+        n = len({f.split()[0] for f in fark})
+        uyari.append("ABD acilis farki %d/%d varlikta (gunluk acilis ile 09:30 saatlik acilis): %s"
+                     % (n, say, ", ".join(fark[:10]) + (" ..." if len(fark) > 10 else "")))
+    print("ABD acilis denetimi: %d varlik, fark %d" % (say, len(fark)))
 
     # Kripto (sembol adayları): günlük + Yahoo'nun günlük çubuğu gecikirse kapanmış UTC günü saatlikten
     adaylar = sorted({s for _, L in KR for s in L})
@@ -190,7 +236,8 @@ def main():
     # Bu üst satırlar motor tarafından yok sayılır (ilk '#' başlığından önce geliyor).
     ust = ["olusturma;" + damga, "yfinance;" + getattr(yf, "__version__", "?"), "hata;" + ",".join(hatalar),
            "doldurulan;" + ",".join(doldurulan),
-           "kesim;" + ",".join("%s=%s" % (m, K[m]) for m in ("BIST", "US", "KR"))]
+           "kesim;" + ",".join("%s=%s" % (m, K[m]) for m in ("BIST", "US", "KR")),
+           "uyari;" + " | ".join(uyari)]
     with open(cikti, "w") as f:
         f.write("\n".join(ust + bloklar) + "\n")
     print("Yazildi:", cikti)
