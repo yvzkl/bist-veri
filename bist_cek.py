@@ -3,8 +3,8 @@
 # v5 (07.12.2026): ABD'de 23/5 işlem başladı (Nasdaq, NYSE Arca, Cboe EDGX, MEMX ve 24X'te New York 21:00–04:00
 #     gece seansı). Motor, ölçüm ve tahmin defteri yalnızca normal seansın (09:30–16:00) açılış ve kapanışını kullanır.
 #     Koruma: son 3 kapanmış günde ABD günlük çubuğunun açılışı, normal seansın ilk saatlik çubuğunun (09:30) açılışıyla
-#     karşılaştırılır; %0,5'ten büyük fark dosyanın "uyari;" satırına yazılır (Yahoo'nun günlük çubuğu gece seansını
-#     içermeye başlarsa burada görünür). İş akışı ayrıca 'tetik' dalına gelen push ile de çalışır (sabah veri tazeleme).
+#     karşılaştırılır; özeti "acilis;" satırına, fark yaygınsa (medyan %0,3'ü ya da gözlemlerin %30'unda %1'i aşarsa)
+#     uyarı "uyari;" satırına yazılır (Yahoo'nun günlük çubuğu gece seansını içermeye başlarsa burada görünür). İş akışı ayrıca 'tetik' dalına gelen push ile de çalışır (sabah veri tazeleme).
 #     Saatlik çubuklardan kurulan kripto gününün hacmi 0 yazılır (aşağıda; hacim karşılaştırılamaz).
 # Havuz: BIST 100 (1 Ekim–31 Aralık 2026 dönemi) + 30 ABD hissesi + 15 kripto.
 # Kaynak: Yahoo Finance (yfinance), günlük OHLCV; motor.py'nin okuduğu veri.txt biçiminde yazar.
@@ -130,12 +130,15 @@ def saatlikten(df, utc_gun=False):
     return out
 
 
-ACILIS_ESIK = 0.005  # günlük açılış ile 09:30 saatlik açılış arasındaki izin verilen fark (%0,5)
+ACILIS_MEDYAN = 0.003  # 09:30 saatlik açılışla farkın medyanı bunu aşarsa uyarı (07.12 öncesi olağan fark ~0)
+ACILIS_BUYUK = 0.01    # gözlemlerin %30'unda fark %1'i aşarsa da uyarı
 
 
 def acilis_denetimi(GD, kesim, gun_sayisi=3):
     """23/5 koruması (07.12.2026): ABD günlük çubuğunun açılışı, normal seansın ilk saatlik çubuğunun (09:30 New York)
-    açılışıyla aynı olmalı. Döner: (denetlenen varlık sayısı, ['KOD tarih +x.x%', ...])."""
+    açılışıyla aynı olmalı. Tek tek küçük farklar olağandır (resmi açılış fiyatı ile ilk işlem; 03–04.12.2026'da 90
+    gözlemin 6'sında %0,5–1,1); günlük çubuk gece seansını içermeye başlarsa fark yaygınlaşır.
+    Döner: (denetlenen varlık sayısı, [(kod, tarih, göreli fark), ...])."""
     try:
         SD = indir(US, period="5d", interval="1h", prepost=False)
     except Exception as e:  # denetim hiçbir zaman veri yazımını engellemez
@@ -156,11 +159,24 @@ def acilis_denetimi(GD, kesim, gun_sayisi=3):
         if not gunler:
             continue
         say += 1
-        for d in gunler:
-            a, h = float(G[d][0]), ilk[d]
-            if h > 0 and abs(a / h - 1) > ACILIS_ESIK:
-                fark.append("%s %s %+.1f%%" % (kod, d, 100 * (a / h - 1)))
+        fark += [(kod, d, float(G[d][0]) / ilk[d] - 1) for d in gunler if ilk[d] > 0]
     return say, fark
+
+
+def acilis_ozeti(say, fark):
+    """Döner: (başlık satırı 'acilis;...', uyarı metni ya da None)."""
+    if not say or not fark:
+        return "acilis;denetlenemedi", "ABD acilis denetimi yapilamadi (saatlik veri yok)"
+    a = sorted(abs(x) for _, _, x in fark)
+    med = a[len(a) // 2]
+    buyuk = sum(1 for x in a if x > ACILIS_BUYUK)
+    satir = "acilis;%d varlik, %d gozlem, medyan fark %.2f%%, %%1 ustu %d" % (say, len(a), 100 * med, buyuk)
+    if med <= ACILIS_MEDYAN and buyuk < 0.3 * len(a):
+        return satir, None
+    ornek = sorted(fark, key=lambda z: -abs(z[2]))[:8]
+    return satir, ("ABD acilis farki yaygin (medyan %.2f%%, %d/%d gozlemde %%1 ustu): gunluk cubuk gece seansini "
+                   "iceriyor olabilir, ABD olcumu dogrulanmali; ornek: %s"
+                   % (100 * med, buyuk, len(a), ", ".join("%s %s %+.1f%%" % (k, d, 100 * x) for k, d, x in ornek)))
 
 
 def blok(anahtar, G, kesim):
@@ -199,14 +215,10 @@ def main():
         G = gunluk(GD.get(kod))
         b = blok("US_" + kod, G, K["US"]) if G else None
         (bloklar.append(b) if b else hatalar.append("US_" + kod))
-    say, fark = acilis_denetimi(GD, K["US"])
-    if not say:
-        uyari.append("ABD acilis denetimi yapilamadi (saatlik veri yok)")
-    elif fark:
-        n = len({f.split()[0] for f in fark})
-        uyari.append("ABD acilis farki %d/%d varlikta (gunluk acilis ile 09:30 saatlik acilis): %s"
-                     % (n, say, ", ".join(fark[:10]) + (" ..." if len(fark) > 10 else "")))
-    print("ABD acilis denetimi: %d varlik, fark %d" % (say, len(fark)))
+    acilis_satiri, acilis_uyari = acilis_ozeti(*acilis_denetimi(GD, K["US"]))
+    if acilis_uyari:
+        uyari.append(acilis_uyari)
+    print(acilis_satiri, "| uyari:", acilis_uyari or "-")
 
     # Kripto (sembol adayları): günlük + Yahoo'nun günlük çubuğu gecikirse kapanmış UTC günü saatlikten
     adaylar = sorted({s for _, L in KR for s in L})
@@ -242,7 +254,7 @@ def main():
     ust = ["olusturma;" + damga, "yfinance;" + getattr(yf, "__version__", "?"), "hata;" + ",".join(hatalar),
            "doldurulan;" + ",".join(doldurulan),
            "kesim;" + ",".join("%s=%s" % (m, K[m]) for m in ("BIST", "US", "KR")),
-           "uyari;" + " | ".join(uyari)]
+           acilis_satiri, "uyari;" + " | ".join(uyari)]
     with open(cikti, "w") as f:
         f.write("\n".join(ust + bloklar) + "\n")
     print("Yazildi:", cikti)
