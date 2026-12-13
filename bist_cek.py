@@ -63,7 +63,8 @@ CG = {"BTC-USD": "bitcoin", "ETH-USD": "ethereum", "BNB-USD": "binancecoin", "XR
       "LINK-USD": "chainlink", "ADA-USD": "cardano", "XLM-USD": "stellar", "AVAX-USD": "avalanche-2", "SUI-USD": "sui"}
 CG_ORTAK = 30      # ölçek için en fazla bu kadar son ortak gün
 CG_ASGARI = 15     # bundan az ortak gün varsa ölçek kurulmaz, hacim 0 kalır
-CG_BEKLE = 7       # çağrılar arası saniye: anahtarsız CoinGecko ~10 çağrı/dk'da 429 veriyor (13.12.2026 denemesi)
+CG_BEKLE = 8       # çağrılar arası saniye: anahtarsız CoinGecko art arda ~5 çağrıdan sonra 429 verebiliyor (13.12.2026)
+CG_SURE = 420      # bir çalışmada CoinGecko'ya en fazla bu kadar saniye; aşılırsa kalan günlerin hacmi 0 (v5 gibi)
 
 IST = ZoneInfo("Europe/Istanbul")
 NY = ZoneInfo("America/New_York")
@@ -275,7 +276,7 @@ def main():
     adaylar = sorted({s for _, L in KR for s in L})
     GD = indir(adaylar, period="1y", interval="1d")
     SD = indir(adaylar, period="5d", interval="1h")
-    cg_kullanilan = []
+    cg_kullanilan, cg_bas = [], time.time()
     for anahtar, L in KR:
         b = None
         for s in L:
@@ -291,7 +292,7 @@ def main():
                         # (hacim kullanan sinyaller o gün "değerlendirilemedi", saglik.py HACIM_GECERSIZ). Günlük çubuk
                         # gelince sonraki çekimde yerini alır.
                         v = 0
-                        if anahtar in CG:
+                        if anahtar in CG and (C is not None or time.time() - cg_bas < CG_SURE):
                             if C is None:
                                 C = cg_hacim(CG[anahtar])
                                 time.sleep(CG_BEKLE)
