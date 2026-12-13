@@ -1,0 +1,17 @@
+# GECICI (13.12.2026): kripto hacim kaynagi teshisi; main'e yazmaz, birlestirmeden once silinir.
+name: KR hacim teshis
+on:
+  push:
+    branches: [kr-hacim]
+    paths: [kr_hacim_teshis.py, .github/workflows/kr-hacim-teshis.yml]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade "yfinance>=1.8,<2"
+      - run: python3 kr_hacim_teshis.py
