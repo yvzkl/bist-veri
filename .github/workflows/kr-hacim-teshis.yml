@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --upgrade "yfinance>=1.8,<2"
-      - run: python3 kr_hacim_teshis.py
+      - run: timeout 600 python3 -u kr_hacim_teshis.py

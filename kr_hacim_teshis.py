@@ -10,13 +10,14 @@ KR = {"BTC-USD": ("bitcoin", "BTC"), "ETH-USD": ("ethereum", "ETH"), "BNB-USD": 
       "XLM-USD": ("stellar", "XLM"), "AVAX-USD": ("avalanche-2", "AVAX"), "SUI20947-USD": ("sui", "SUI")}
 GUN = datetime.timedelta(days=1)
 def al(url):
-    for d in range(3):
+    for d in range(2):
+        t0 = time.time()
         try:
             q = urllib.request.Request(url, headers={"User-Agent": "bist-veri/1.0", "Accept": "application/json"})
-            with urllib.request.urlopen(q, timeout=30) as r:
-                return json.load(r)
+            with urllib.request.urlopen(q, timeout=15) as r:
+                J = json.load(r); print("  ok %.1fs" % (time.time() - t0), url.split("?")[0][-45:]); return J
         except Exception as e:
-            print("  hata", url.split("?")[0][-40:], e); time.sleep(20 * (d + 1))
+            print("  hata %.1fs" % (time.time() - t0), url.split("?")[0][-45:], e); time.sleep(10)
     return None
 def cg(i):
     J = al("https://api.coingecko.com/api/v3/coins/%s/market_chart?vs_currency=usd&days=120&interval=daily" % i)
@@ -52,6 +53,7 @@ def olc(Y, S, son):
             a, b = Y[d] >= 1.5 * ort, tah >= 1.5 * ort; uy += (a == b); n += 1
     return dict(n=len(G), sd=statistics.pstdev(lr), mae=statistics.median(hata), p25=sum(1 for h in hata if h < math.log(1.25)) / len(hata), uyum=(uy / n if n else float("nan")))
 def main():
+    print("basladi", flush=True)
     D = yf.download(list(KR), period="1y", interval="1d", group_by="ticker", auto_adjust=True, progress=False, threads=True)
     son = (datetime.datetime.now(datetime.timezone.utc).date() - 2 * GUN).isoformat()
     print("son karsilastirma gunu", son)
