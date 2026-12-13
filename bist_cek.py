@@ -63,6 +63,7 @@ CG = {"BTC-USD": "bitcoin", "ETH-USD": "ethereum", "BNB-USD": "binancecoin", "XR
       "LINK-USD": "chainlink", "ADA-USD": "cardano", "XLM-USD": "stellar", "AVAX-USD": "avalanche-2", "SUI-USD": "sui"}
 CG_ORTAK = 30      # ölçek için en fazla bu kadar son ortak gün
 CG_ASGARI = 15     # bundan az ortak gün varsa ölçek kurulmaz, hacim 0 kalır
+CG_BEKLE = 7       # çağrılar arası saniye: anahtarsız CoinGecko ~10 çağrı/dk'da 429 veriyor (13.12.2026 denemesi)
 
 IST = ZoneInfo("Europe/Istanbul")
 NY = ZoneInfo("America/New_York")
@@ -200,7 +201,7 @@ def cg_hacim(cg_id):
     o andaki 24 saatlik hacmi verir; D+1 00:00 noktası D gününün hacmidir (13.12.2026 teşhisi: Yahoo günlük hacmiyle
     log oran std'si bu hizalamada 0,04–0,17, aynı gün hizalamasında 0,35–0,48). Hata olursa boş sözlük."""
     url = "https://api.coingecko.com/api/v3/coins/%s/market_chart?vs_currency=usd&days=120&interval=daily" % cg_id
-    for deneme in range(2):
+    for deneme in range(3):
         try:
             q = urllib.request.Request(url, headers={"User-Agent": "bist-veri/6", "Accept": "application/json"})
             with urllib.request.urlopen(q, timeout=20) as r:
@@ -213,7 +214,7 @@ def cg_hacim(cg_id):
             return out
         except Exception as e:  # ağ, hız sınırı, biçim: v5 davranışına (0) düşülür
             print("coingecko hatasi (%s, deneme %d): %s" % (cg_id, deneme + 1, e))
-            time.sleep(15 * (deneme + 1))
+            time.sleep(20 * (deneme + 1))
     return {}
 
 
@@ -293,7 +294,7 @@ def main():
                         if anahtar in CG:
                             if C is None:
                                 C = cg_hacim(CG[anahtar])
-                                time.sleep(2)
+                                time.sleep(CG_BEKLE)
                             o = cg_olcekli(yahoo, d, C)
                             if o:
                                 v = o

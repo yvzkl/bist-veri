@@ -7,7 +7,7 @@ for anahtar, L in b.KR:
         G = b.gunluk(GD.get(s))
         if not G: continue
         son = max(d for d in G if d <= K["KR"]); Y = {d: v for d, v in G.items() if d != son}
-        C = b.cg_hacim(b.CG[anahtar]); o = b.cg_olcekli(Y, son, C)
+        C = b.cg_hacim(b.CG[anahtar]); b.time.sleep(b.CG_BEKLE); o = b.cg_olcekli(Y, son, C)
         g = G[son][4]
         print("DENEME %-9s %s yahoo %15d tahmin %15s log fark %s" % (anahtar, son, g, o, ("%+.3f" % math.log(o / g)) if o and g else "-"), flush=True)
         break
