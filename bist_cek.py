@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-# Piyasa günlük veri çekici v5 — Yatırım Ajanı için
+# Piyasa günlük veri çekici v6 — Yatırım Ajanı için
+# v6 (13.12.2026): saatlik çubuklardan kurulan kapanmış kripto gününün hacmi artık 0 değil, CoinGecko'nun o günün 24 saatlik
+#     toplam hacmidir (ertesi gün 00:00 UTC noktası), Yahoo ölçeğine çevrilerek: k = son 30 ortak günde Yahoo günlük hacmi /
+#     CoinGecko hacmi oranının medyanı (en az 15 ortak gün). Teşhis (13.12.2026, 15 kripto, son 30 gün): ölçekli hacmin
+#     Yahoo günlük hacminden medyan mutlak log farkı 0,02–0,18 (13 kriptoda ≤ 0,09), H10a'nın hacim koşulu (≥ 1,5 × önceki 20
+#     gün ortalaması) günlerin %97–100'ünde aynı. CoinGecko'ya ulaşılamazsa ya da ortak gün azsa v5 gibi 0 yazılır. Hangi
+#     günlerin hacminin CoinGecko'dan geldiği "hacim;" satırındadır. Yahoo'nun günlük çubuğu gelince sonraki çekimde yerini alır.
 # v5 (07.12.2026): ABD'de 23/5 işlem başladı (Nasdaq, NYSE Arca, Cboe EDGX, MEMX ve 24X'te New York 21:00–04:00
 #     gece seansı). Motor, ölçüm ve tahmin defteri yalnızca normal seansın (09:30–16:00) açılış ve kapanışını kullanır.
 #     Koruma: son 3 kapanmış günde ABD günlük çubuğunun açılışı, normal seansın ilk saatlik çubuğunun (09:30) açılışıyla
 #     karşılaştırılır; özeti "acilis;" satırına, fark yaygınsa (medyan %0,3'ü ya da gözlemlerin %30'unda %1'i aşarsa)
 #     uyarı "uyari;" satırına yazılır (Yahoo'nun günlük çubuğu gece seansını içermeye başlarsa burada görünür). İş akışı ayrıca 'tetik' dalına gelen push ile de çalışır (sabah veri tazeleme).
-#     Saatlik çubuklardan kurulan kripto gününün hacmi 0 yazılır (aşağıda; hacim karşılaştırılamaz).
+#     Saatlik çubuklardan kurulan kripto gününün hacmi 0 yazılır (aşağıda; hacim karşılaştırılamaz; v6'da CoinGecko).
 # Havuz: BIST 100 (1 Ekim–31 Aralık 2026 dönemi) + 30 ABD hissesi + 15 kripto.
 # Kaynak: Yahoo Finance (yfinance), günlük OHLCV; motor.py'nin okuduğu veri.txt biçiminde yazar.
 # v4: fiyatlar bölünme VE temettüye göre düzeltilmiştir (auto_adjust=True; geçmiş veriyle aynı politika), 1 yıllık;
@@ -26,8 +32,11 @@
 # satırını yeni varlık sayar, bu yüzden dosyaya başka yorum satırı yazılmaz.
 # BIST 100 listesi her çeyrek değişir: bir sonraki dönem 1 Ocak 2027'de başlar, listeyi o zaman güncelle.
 import sys
+import json
 import time
 import datetime
+import statistics
+import urllib.request
 from zoneinfo import ZoneInfo
 import yfinance as yf
 
@@ -47,6 +56,15 @@ KR = [("BTC-USD", ["BTC-USD"]), ("ETH-USD", ["ETH-USD"]), ("BNB-USD", ["BNB-USD"
       ("XMR-USD", ["XMR-USD"]), ("DOGE-USD", ["DOGE-USD"]), ("LINK-USD", ["LINK-USD"]),
       ("ADA-USD", ["ADA-USD"]), ("XLM-USD", ["XLM-USD"]), ("AVAX-USD", ["AVAX-USD"]),
       ("SUI-USD", ["SUI20947-USD", "SUI-USD"])]
+
+# v6: CoinGecko kimlikleri (yalnızca saatlikten kurulan günün hacmi için)
+CG = {"BTC-USD": "bitcoin", "ETH-USD": "ethereum", "BNB-USD": "binancecoin", "XRP-USD": "ripple", "SOL-USD": "solana",
+      "TRX-USD": "tron", "HYPE-USD": "hyperliquid", "ZEC-USD": "zcash", "XMR-USD": "monero", "DOGE-USD": "dogecoin",
+      "LINK-USD": "chainlink", "ADA-USD": "cardano", "XLM-USD": "stellar", "AVAX-USD": "avalanche-2", "SUI-USD": "sui"}
+CG_ORTAK = 30      # ölçek için en fazla bu kadar son ortak gün
+CG_ASGARI = 15     # bundan az ortak gün varsa ölçek kurulmaz, hacim 0 kalır
+CG_BEKLE = 8       # çağrılar arası saniye: anahtarsız CoinGecko art arda ~5 çağrıdan sonra 429 verebiliyor (13.12.2026)
+CG_SURE = 420      # bir çalışmada CoinGecko'ya en fazla bu kadar saniye; aşılırsa kalan günlerin hacmi 0 (v5 gibi)
 
 IST = ZoneInfo("Europe/Istanbul")
 NY = ZoneInfo("America/New_York")
@@ -179,6 +197,40 @@ def acilis_ozeti(say, fark):
                    % (100 * med, buyuk, len(a), ", ".join("%s %s %+.1f%%" % (k, d, 100 * x) for k, d, x in ornek)))
 
 
+def cg_hacim(cg_id):
+    """CoinGecko günlük toplam hacim (USD): {UTC gün D: D'nin 24 saatlik hacmi}. Günlük kipte noktalar 00:00 UTC'dedir ve
+    o andaki 24 saatlik hacmi verir; D+1 00:00 noktası D gününün hacmidir (13.12.2026 teşhisi: Yahoo günlük hacmiyle
+    log oran std'si bu hizalamada 0,04–0,17, aynı gün hizalamasında 0,35–0,48). Hata olursa boş sözlük."""
+    url = "https://api.coingecko.com/api/v3/coins/%s/market_chart?vs_currency=usd&days=120&interval=daily" % cg_id
+    for deneme in range(3):
+        try:
+            q = urllib.request.Request(url, headers={"User-Agent": "bist-veri/6", "Accept": "application/json"})
+            with urllib.request.urlopen(q, timeout=20) as r:
+                J = json.load(r)
+            out = {}
+            for ms, v in J.get("total_volumes", []):
+                t = datetime.datetime.fromtimestamp(ms / 1000, datetime.timezone.utc)
+                if t.hour == 0 and t.minute == 0 and v and v > 0:
+                    out[(t.date() - GUN).isoformat()] = float(v)
+            return out
+        except Exception as e:  # ağ, hız sınırı, biçim: v5 davranışına (0) düşülür
+            print("coingecko hatasi (%s, deneme %d): %s" % (cg_id, deneme + 1, e))
+            time.sleep(20 * (deneme + 1))
+    return {}
+
+
+def cg_olcekli(G, gun, C):
+    """G: Yahoo günlük çubukları (saatlikten doldurulanlar hariç), gun: doldurulacak gün, C: cg_hacim çıktısı.
+    Döner: Yahoo ölçeğinde hacim (int) ya da None."""
+    if gun not in C:
+        return None
+    ortak = sorted(d for d in G if d in C and d < gun and G[d][4] > 0)[-CG_ORTAK:]
+    if len(ortak) < CG_ASGARI:
+        return None
+    k = statistics.median(G[d][4] / C[d] for d in ortak)
+    return int(round(k * C[gun]))
+
+
 def blok(anahtar, G, kesim):
     gunler = sorted((d for d in G if d <= kesim), reverse=True)  # en yeni gün üstte
     if not gunler:
@@ -224,23 +276,37 @@ def main():
     adaylar = sorted({s for _, L in KR for s in L})
     GD = indir(adaylar, period="1y", interval="1d")
     SD = indir(adaylar, period="5d", interval="1h")
+    cg_kullanilan, cg_bas = [], time.time()
     for anahtar, L in KR:
         b = None
         for s in L:
             G = gunluk(GD.get(s))
             if G:
-                for d, bar in saatlikten(SD.get(s), utc_gun=True).items():
+                yahoo = dict(G)  # ölçek yalnızca Yahoo'nun kendi günlük çubuklarından kurulur
+                C = None
+                for d, bar in sorted(saatlikten(SD.get(s), utc_gun=True).items()):
                     if d <= K["KR"] and d not in G:
                         # v5 (07.12.2026): Yahoo kapanmış UTC gününün günlük çubuğunu ~7–8 saat sonra doldurur; saatlik
                         # çubuklardan toplanan hacim günlük hacimle karşılaştırılamaz (02–04.12.2026: BTC'de 1/16 ile 4/5
-                        # arası). Hacim 0 yazılır: hacim kullanan sinyaller o gün "sinyal yok" değil "değerlendirilemedi"
-                        # sayılır (saglik.py HACIM_GECERSIZ). Günlük çubuk gelince sonraki çekimde yerini alır.
-                        G[d] = tuple(bar[:4]) + (0,)
+                        # arası). v6 (13.12.2026): hacim CoinGecko'dan Yahoo ölçeğine çevrilerek yazılır; olmazsa 0
+                        # (hacim kullanan sinyaller o gün "değerlendirilemedi", saglik.py HACIM_GECERSIZ). Günlük çubuk
+                        # gelince sonraki çekimde yerini alır.
+                        v = 0
+                        if anahtar in CG and (C is not None or time.time() - cg_bas < CG_SURE):
+                            if C is None:
+                                C = cg_hacim(CG[anahtar])
+                                time.sleep(CG_BEKLE)
+                            o = cg_olcekli(yahoo, d, C)
+                            if o:
+                                v = o
+                                cg_kullanilan.append("KR_" + anahtar + ":" + d)
+                        G[d] = tuple(bar[:4]) + (v,)
                         doldurulan.append("KR_" + anahtar + ":" + d)
                 b = blok("KR_" + anahtar, G, K["KR"])
                 if b:
                     break
         (bloklar.append(b) if b else hatalar.append("KR_" + anahtar))
+    print("coingecko hacmi:", ",".join(cg_kullanilan) or "-")
 
     beklenen = len(BIST) + len(US) + len(KR)
     print("Kesim gunleri:", K, "| varlik: %d/%d" % (len(bloklar), beklenen),
@@ -254,7 +320,8 @@ def main():
     ust = ["olusturma;" + damga, "yfinance;" + getattr(yf, "__version__", "?"), "hata;" + ",".join(hatalar),
            "doldurulan;" + ",".join(doldurulan),
            "kesim;" + ",".join("%s=%s" % (m, K[m]) for m in ("BIST", "US", "KR")),
-           acilis_satiri, "uyari;" + " | ".join(uyari)]
+           acilis_satiri, "uyari;" + " | ".join(uyari),
+           "hacim;" + ",".join(x + "=coingecko" for x in cg_kullanilan)]
     with open(cikti, "w") as f:
         f.write("\n".join(ust + bloklar) + "\n")
     print("Yazildi:", cikti)
