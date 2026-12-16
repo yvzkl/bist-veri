@@ -12,11 +12,13 @@ on:
     - cron: "23 0 * * *"     # Her gün 03:23 İstanbul: ABD ve kripto dahil tüm kapanmış günler
     - cron: "41 1 * * *"     # Her gün 04:41 İstanbul (yedek)
     - cron: "11 3 * * *"     # Her gün 06:11 İstanbul (yedek)
-  workflow_dispatch:          # Actions sekmesinden elle çalıştırmak için
-  push:
-    # 07.12.2026: zamanlanmış işler 7–8,5 saate kadar gecikebildiği için her sabah 08:07'de (İstanbul) "veri tazeleme"
-    # görevi bu dala tek bir kayıt gönderir; push olayı gecikmeden çalışır. Veri her zaman main dalına yazılır.
-    branches: [tetik]
+    # 16.12.2026: Yahoo, New York gece seansı başladıktan sonra (~02:00 UTC) ABD'nin bir önceki gününü vermeyebiliyor;
+    # ABD kapanışından (21:00 UTC) sonraki pencerede iki deneme daha. Alınan gün bist_cek v7 ile sonraki çekimlerde korunur.
+    - cron: "37 21 * * 1-5"  # Pzt–Cum 00:37 İstanbul (ABD kapanışından sonra)
+    - cron: "7 23 * * 1-5"   # Pzt–Cum 02:07 İstanbul (yedek)
+  workflow_dispatch:          # Actions sekmesinden ya da günlük görevden (16.12.2026'dan itibaren) elle çalıştırmak için
+  # 16.12.2026: 'tetik' dalına push tetikleyicisi kaldırıldı (07.12'de kurulan "veri tazeleme" görevi çalışmıyordu;
+  # günlük görev artık gerektiğinde workflow_dispatch ile başlatıyor).
 
 concurrency:
   group: piyasa-verisi
