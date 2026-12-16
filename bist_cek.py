@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-# Piyasa günlük veri çekici v6 — Yatırım Ajanı için
+# Piyasa günlük veri çekici v7 — Yatırım Ajanı için
+# v7 (16.12.2026): gerilemeye karşı koruma. Her çekim iki dosyayı da Yahoo'nun o anki yanıtından baştan yazıyordu; 16.12
+#     07:43 ve 08:02 UTC çekimlerinde Yahoo ABD hisselerinin ve SPY/QQQ/VIX'in 15.12 günlük çubuğunu vermedi (New York gece
+#     saati), 15.12 22:55 UTC dosyasındaki doğru gün silindi ve "kesim;" satırı yine US=2026-12-15 dedi. Artık bir varlığın
+#     önceki dosyada olan ve kesimden önce kapanmış bir günü, yeni çekimin son gününden SONRA geliyorsa ve Yahoo bu çekimde
+#     vermediyse önceki dosyadan aynen korunur; korunan günler "korunan;" satırına, özet "uyari;" satırına yazılır.
+#     Yalnızca yeni çekimin son gününden sonraki günler korunur (aradaki günlerde Yahoo'nun düzeltmesi esas kalır).
 # v6 (13.12.2026): saatlik çubuklardan kurulan kapanmış kripto gününün hacmi artık 0 değil, CoinGecko'nun o günün 24 saatlik
 #     toplam hacmidir (ertesi gün 00:00 UTC noktası), Yahoo ölçeğine çevrilerek: k = son 30 ortak günde Yahoo günlük hacmi /
 #     CoinGecko hacmi oranının medyanı (en az 15 ortak gün). Teşhis (13.12.2026, 15 kripto, son 30 gün): ölçekli hacmin
@@ -231,6 +237,42 @@ def cg_olcekli(G, gun, C):
     return int(round(k * C[gun]))
 
 
+def eski_bloklar(yol):
+    """v7: önceki dosyanın blokları {anahtar: {gün: (o, h, l, c, v)}}; dosya yoksa ya da okunamazsa boş sözlük."""
+    out, k = {}, None
+    try:
+        with open(yol) as f:
+            for ln in f:
+                ln = ln.rstrip("\n")
+                if ln.startswith("#"):
+                    k = ln[1:].strip()
+                    out.setdefault(k, {})
+                    continue
+                x = ln.split(";")
+                if k is None or len(x) < 6 or not x[0][:4].isdigit():
+                    continue
+                try:
+                    out[k][x[0][:10]] = (float(x[1]), float(x[2]), float(x[3]), float(x[4]), int(float(x[5] or 0)))
+                except ValueError:
+                    pass
+    except OSError:
+        pass
+    return out
+
+
+def koru(anahtar, G, kesim, ESKI, korunan):
+    """v7: Yahoo'nun bu çekimde vermediği, önceki dosyada olan kapanmış günleri korur; yalnızca yeni çekimin son
+    gününden sonraki ve kesimden önceki günler. G yerinde güncellenir."""
+    E = ESKI.get(anahtar)
+    if not E or not G:
+        return
+    son = max((d for d in G if d <= kesim), default="")
+    for d in sorted(E):
+        if son < d <= kesim and d not in G:
+            G[d] = E[d]
+            korunan.append(anahtar + ":" + d)
+
+
 def blok(anahtar, G, kesim):
     gunler = sorted((d for d in G if d <= kesim), reverse=True)  # en yeni gün üstte
     if not gunler:
@@ -246,7 +288,8 @@ def main():
     cikti = sys.argv[1] if len(sys.argv) > 1 else "bist-veri.txt"
     simdi = datetime.datetime.now(datetime.timezone.utc)
     K = {m: d.isoformat() for m, d in kesimler(simdi).items()}
-    bloklar, hatalar, doldurulan, uyari = [], [], [], []
+    bloklar, hatalar, doldurulan, uyari, korunan = [], [], [], [], []
+    ESKI = eski_bloklar(cikti)  # v7: önceki dosya (iş akışında main'deki son sürüm)
 
     # BIST: günlük + eksik kapanmış günler için saatlik
     yb = [k + ".IS" for k in BIST]
@@ -258,6 +301,7 @@ def main():
             if d <= K["BIST"] and d not in G:
                 G[d] = bar
                 doldurulan.append(kod + ":" + d)
+        koru("BIST_" + kod, G, K["BIST"], ESKI, korunan)
         b = blok("BIST_" + kod, G, K["BIST"]) if G else None
         (bloklar.append(b) if b else hatalar.append("BIST_" + kod))
 
@@ -265,6 +309,7 @@ def main():
     GD = indir(US, period="1y", interval="1d")
     for kod in US:
         G = gunluk(GD.get(kod))
+        koru("US_" + kod, G, K["US"], ESKI, korunan)
         b = blok("US_" + kod, G, K["US"]) if G else None
         (bloklar.append(b) if b else hatalar.append("US_" + kod))
     acilis_satiri, acilis_uyari = acilis_ozeti(*acilis_denetimi(GD, K["US"]))
@@ -302,6 +347,7 @@ def main():
                                 cg_kullanilan.append("KR_" + anahtar + ":" + d)
                         G[d] = tuple(bar[:4]) + (v,)
                         doldurulan.append("KR_" + anahtar + ":" + d)
+                koru("KR_" + anahtar, G, K["KR"], ESKI, korunan)
                 b = blok("KR_" + anahtar, G, K["KR"])
                 if b:
                     break
@@ -315,13 +361,18 @@ def main():
         print("YETERSIZ VERI: dosya yazilmadi, eski dosya korunuyor")
         sys.exit(1)
 
+    if korunan:
+        print("ONCEKI DOSYADAN KORUNAN:", ",".join(korunan))
+        uyari.append("Yahoo bu cekimde %d varlik-gunu vermedi; onceki dosyadan korundu (korunan; satiri)" % len(korunan))
+
     damga = simdi.strftime("%Y-%m-%d %H:%M UTC")
     # Bu üst satırlar motor tarafından yok sayılır (ilk '#' başlığından önce geliyor).
     ust = ["olusturma;" + damga, "yfinance;" + getattr(yf, "__version__", "?"), "hata;" + ",".join(hatalar),
            "doldurulan;" + ",".join(doldurulan),
            "kesim;" + ",".join("%s=%s" % (m, K[m]) for m in ("BIST", "US", "KR")),
            acilis_satiri, "uyari;" + " | ".join(uyari),
-           "hacim;" + ",".join(x + "=coingecko" for x in cg_kullanilan)]
+           "hacim;" + ",".join(x + "=coingecko" for x in cg_kullanilan),
+           "korunan;" + ",".join(korunan)]
     with open(cikti, "w") as f:
         f.write("\n".join(ust + bloklar) + "\n")
     print("Yazildi:", cikti)
@@ -341,7 +392,9 @@ def makro(cikti, simdi, K):
     import os
     MD = indir([s for _, s, _ in MAKRO], period="2y", interval="1d")
     SH = indir(list(SAATLIK_MAKRO), period="5d", interval="1h")
-    ms, hata, doldurulan = [], [], []
+    ms, hata, doldurulan, korunan = [], [], [], []
+    yol = os.path.join(os.path.dirname(os.path.abspath(cikti)), "makro-gunluk.txt")
+    ESKI = eski_bloklar(yol)  # v7: önceki göstergeler dosyası
     for ad, s, m in MAKRO:
         G = gunluk(MD.get(s))
         if s in SAATLIK_MAKRO and G:
@@ -349,20 +402,21 @@ def makro(cikti, simdi, K):
                 if d <= K[m] and d not in G:
                     G[d] = bar
                     doldurulan.append(ad + ":" + d)
+        koru("MAKRO_" + ad, G, K[m], ESKI, korunan)
         gun = sorted(d for d in G if d <= K[m])
         if not gun:
             hata.append(ad)
             continue
         ms += ["#MAKRO_" + ad, "datetime;open;high;low;close;volume"]
         ms += [";".join([d, sayi(G[d][0]), sayi(G[d][1]), sayi(G[d][2]), sayi(G[d][3]), str(G[d][4])]) for d in gun]
-    yol = os.path.join(os.path.dirname(os.path.abspath(cikti)), "makro-gunluk.txt")
     if len(hata) > 3:
         print("MAKRO YETERSIZ, dosya yazilmadi:", ",".join(hata))
         return
     with open(yol, "w") as f:
         f.write("\n".join(["olusturma;" + simdi.strftime("%Y-%m-%d %H:%M UTC"), "hata;" + ",".join(hata),
-                           "doldurulan;" + ",".join(doldurulan)] + ms) + "\n")
-    print("Yazildi:", yol, "| makro hata:", ",".join(hata) or "-", "| saatlikten doldurulan:", ",".join(doldurulan) or "-")
+                           "doldurulan;" + ",".join(doldurulan), "korunan;" + ",".join(korunan)] + ms) + "\n")
+    print("Yazildi:", yol, "| makro hata:", ",".join(hata) or "-", "| saatlikten doldurulan:", ",".join(doldurulan) or "-",
+          "| onceki dosyadan korunan:", ",".join(korunan) or "-")
 
 
 if __name__ == "__main__":
