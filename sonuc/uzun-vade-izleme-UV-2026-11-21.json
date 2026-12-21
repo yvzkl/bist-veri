@@ -1,1714 +1,1714 @@
 {
  "kayit_id": "UV-2026-11-21",
  "kayit_fiyati_tarihi": "2026-11-20",
- "guncelleme": "2026-11-21 03:59 UTC",
- "son_gun": "2026-11-20",
+ "guncelleme": "2026-12-21 02:06 UTC",
+ "son_gun": "2026-12-18",
  "sepet": {
   "A_claude": {
    "n": 10,
    "eksik": 0,
-   "esit_agirlik": 0.0,
-   "medyan": 0.0,
+   "esit_agirlik": 0.20083,
+   "medyan": 0.18094,
    "kat3_ustu": 0,
    "yari_kayip": 0
   },
   "B_sistematik": {
    "n": 20,
    "eksik": 0,
-   "esit_agirlik": 0.0,
-   "medyan": 0.0,
+   "esit_agirlik": 0.13366,
+   "medyan": 0.11592,
    "kat3_ustu": 0,
    "yari_kayip": 0
   },
   "C_ekran_evreni": {
    "n": 331,
    "eksik": 0,
-   "esit_agirlik": 0.0,
-   "medyan": 0.0,
+   "esit_agirlik": 0.11757,
+   "medyan": 0.0969,
    "kat3_ustu": 0,
    "yari_kayip": 0
   }
  },
  "kiyas": {
-  "IWM": 0.0,
-  "RSP": 0.0,
-  "SPY": 0.0,
-  "QQQ": 0.0
+  "IWM": 0.04397,
+  "RSP": 0.03664,
+  "SPY": 0.05792,
+  "QQQ": 0.11414
  },
  "getiri": {
   "AAMI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02849,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AAUC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.19382,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ABUS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02736,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.35659,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ADC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.00952,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ADEA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.40781,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ADPT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16291,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AFRM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.265,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04308,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AGI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11457,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AII": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.03636,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AIP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.28848,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ALAB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.33418,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ALGM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.34194,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ALKS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.54829,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ALKT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.06395,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ALNY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.19851,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AMBA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.34596,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AMPL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.18519,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ANGX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.22775,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ANIP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09526,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "APPF": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04408,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "APPN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.05831,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "APPS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.42857,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.08298,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ARIS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12708,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ARLO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.26751,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ARQT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25531,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06579,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ASC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13045,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ASM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16279,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ASND": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0713,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ATAT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01998,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ATEC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16916,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AU": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04208,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AUGO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16547,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AUPH": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.00408,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AVPT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1698,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AXGN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.18206,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AXON": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.51408,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AXTI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.34838,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "AYA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25719,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BCRX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00554,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BILL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.00179,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BLLN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08774,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BLSH": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.26953,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BLZE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.65683,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BRO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00534,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BRZE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.00799,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BTG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.18951,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "BVN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.05609,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CALX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01151,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CALY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08396,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CARG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.00928,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CDE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.18163,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CDNA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25857,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CDRE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08115,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CELH": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25791,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CF": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.05695,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CGNX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11204,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CHRD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.1228,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CHYM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11997,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CIEN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25148,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CLBT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09378,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "COHU": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14875,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CORT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25558,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "COUR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09913,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CPAY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0969,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11366,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CRDO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02554,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CRGY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.06906,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CRMD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.05503,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CRML": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.17219,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CRON": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.03289,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CSGP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02871,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CTO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.02049,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CURB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0323,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CWEN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.15561,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "CXT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0231,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DAVE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.05574,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DCTH": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11123,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DGII": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.21703,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DJT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.19839,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DKNG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.07911,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DOCN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.30168,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DRD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0994,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DRVN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01684,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.18987,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "DUOL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.21831,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EDU": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.11425,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ELF": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08051,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EPRT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00286,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EQT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.04009,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EQX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1054,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ERO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.03866,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ESE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.07307,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ESTC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06217,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ETON": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.21643,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EVER": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01586,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EVLV": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.5863,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EVTC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01107,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EXE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02129,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "EXK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.50967,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FA": {
    "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FCFS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06807,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FDUS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0319,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FENC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.36898,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FICO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.08807,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FIG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.06658,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FIGS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13901,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FIP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01524,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FLOC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.20116,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FLYW": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0528,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FORM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.15311,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FRO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10542,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FROG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.19338,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FRSH": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.0995,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FSLY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.41985,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "FSM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13406,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GAB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06877,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GEN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09627,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GFI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14507,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GKOS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12591,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GLBE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11613,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GLNG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13522,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GPN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.04096,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GRND": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.37453,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GSHD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.13036,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GTLB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.19157,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "GWRE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00254,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HALO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11571,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HAS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00036,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HBM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16349,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HEI-A": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06915,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HIMS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.08836,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HIPO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.04149,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11259,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HLIT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.20298,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HLNE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.06883,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HMY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11232,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HNGE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.23984,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HNI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.03181,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HOS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11968,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HRMY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.22246,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HSHP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14436,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "HUBS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.17186,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.53629,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IAG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.18006,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IHS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.00829,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IMAX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0362,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "INCY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02373,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "INNV": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.05786,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "INOD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.17994,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "INSW": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11237,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IOT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.15764,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IRS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10216,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IRTC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.24303,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IRWD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.33617,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IWM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04397,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "IX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01968,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "JXN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.14292,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KGC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06236,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KIDS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02647,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KLIC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12795,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14577,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KNSA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12306,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KNTK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11464,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KRP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.07041,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KRYS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12176,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KTB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.08202,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KVYO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.15513,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "KYIV": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09695,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08354,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LFTO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.479,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LFUS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10873,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LIF": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.0162,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LIFE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.44331,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LINC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.33946,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LIND": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.33477,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LION": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.04268,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LKFT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00781,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LMND": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.22335,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LOAR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.26336,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LPG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10905,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LQDA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1828,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LSCC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.88272,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LTC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02273,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "LUXE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13926,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MCHP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.17323,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MDB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.05428,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MEDP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02563,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MGTX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01253,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MGY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.06042,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MHD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01947,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MIR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.2458,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MIRM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12389,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MKSI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.15732,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MNDY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.09909,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MNR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.09811,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MNTN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.37838,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MQ": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01293,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MQY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.02015,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MSGE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01143,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MTA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1524,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MTSI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.39454,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MUA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.02952,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MUC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01543,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "MYN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.02053,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NAT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14211,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NAVN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.40778,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NBIX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.07153,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NMAX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.02429,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NMRK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08454,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.07383,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NRIX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25136,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NTRA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14514,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NTSK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.64187,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NTST": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01178,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NVMI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16336,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "NXST": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04359,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "OABI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09871,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "OGC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08775,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "OMDA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.0059,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ONON": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.04905,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ONTO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10702,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "OOMA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.46568,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "OPRA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1112,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "OTF": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.04279,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PAAS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10588,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PAR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02233,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PAYS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.52605,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PCOR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04306,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PCQ": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01457,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PEN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01865,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PICS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01594,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PINS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.21066,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25641,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PML": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.02129,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PODD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.03447,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PPLI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.0171,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.06165,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PRCH": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.2007,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PSTL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01242,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "PTRN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12048,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "Q": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11891,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "QQQ": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11414,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RBC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1468,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RBRK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.22974,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RDDT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.2638,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RDN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00369,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "REAL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.28757,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RELY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.34569,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "REPX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.13255,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RGLD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.15466,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RKT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13382,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RMBS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.46903,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RPAY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.10966,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RRC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.03826,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RSKD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14165,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "RSP": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.03664,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "S": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.4845,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SAIL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.28471,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.12256,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SBRA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.07357,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SCZM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.38312,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.19655,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SEZL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16759,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SGI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.03105,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SHAZ": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.85977,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SHOO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.19959,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SLAB": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02557,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SLDE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08239,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SLG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11128,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01701,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SMTC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.42896,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1899,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SNDK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16507,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SPHR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.1313,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SPY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.05792,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SQM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02597,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SSRM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13664,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "STAA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01321,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "STC": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.03406,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "STNG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01665,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SUI": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02986,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "SUPN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11534,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TAL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04796,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TARS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.05999,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TEAM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.05169,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TECK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.08973,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TEM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.25296,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TER": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.19951,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TFX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02339,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TGTX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02652,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TIGO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.13339,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02139,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TKO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.20041,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TLN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.22897,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TLS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.59229,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TMDX": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10862,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TNK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06047,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TPL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.02301,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TREE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14077,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TRIN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.02248,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TRMD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.16082,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TRNO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.00281,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TTAN": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.0871,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "TWLO": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01854,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "U": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11598,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "UPST": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.14751,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VCEL": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09597,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VCTR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01265,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VCYT": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.35575,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VET": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01401,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VIAV": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.35455,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VICR": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.15925,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VIST": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01614,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VMD": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0892,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VNOM": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.0194,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VRNS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01321,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "VST": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.21354,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "WAY": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.06976,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "WES": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.0363,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "WK": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.04904,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "WSE": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.10046,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "WT": {
    "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "WTS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.01011,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "XERS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.21391,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "YOU": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.04938,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "Z": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.01246,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ZBRA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.09044,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ZETA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.31887,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ZG": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": -0.0156,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ZS": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.46007,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   },
   "ZVRA": {
-   "getiri": 0.0,
-   "son_tarih": "2026-11-20",
+   "getiri": 0.11872,
+   "son_tarih": "2026-12-18",
    "kaynak": "yahoo"
   }
  }
