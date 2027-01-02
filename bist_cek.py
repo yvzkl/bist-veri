@@ -18,7 +18,7 @@
 #     karşılaştırılır; özeti "acilis;" satırına, fark yaygınsa (medyan %0,3'ü ya da gözlemlerin %30'unda %1'i aşarsa)
 #     uyarı "uyari;" satırına yazılır (Yahoo'nun günlük çubuğu gece seansını içermeye başlarsa burada görünür). İş akışı ayrıca 'tetik' dalına gelen push ile de çalışır (sabah veri tazeleme).
 #     Saatlik çubuklardan kurulan kripto gününün hacmi 0 yazılır (aşağıda; hacim karşılaştırılamaz; v6'da CoinGecko).
-# Havuz: BIST 100 (1 Ekim–31 Aralık 2026 dönemi) + 30 ABD hissesi + 15 kripto.
+# Havuz: BIST 100 (1 Ocak–31 Mart 2027 dönemi) + 30 ABD hissesi + 15 kripto.
 # Kaynak: Yahoo Finance (yfinance), günlük OHLCV; motor.py'nin okuduğu veri.txt biçiminde yazar.
 # v4: fiyatlar bölünme VE temettüye göre düzeltilmiştir (auto_adjust=True; geçmiş veriyle aynı politika), 1 yıllık;
 #     ayrıca piyasa göstergeleri (BIST 100 endeksi, SPY, QQQ, VIX, USD/TRY, altın, BTC) 2 yıllık olarak
@@ -36,7 +36,7 @@
 # Kullanım: python3 bist_cek.py /yol/bist-veri.txt   (pip install yfinance)
 # '#' ile başlayan satır yalnızca blok başlığıdır (#BIST_KOD, #US_KOD, #KR_BTC-USD); motor her '#'
 # satırını yeni varlık sayar, bu yüzden dosyaya başka yorum satırı yazılmaz.
-# BIST 100 listesi her çeyrek değişir: bir sonraki dönem 1 Ocak 2027'de başlar, listeyi o zaman güncelle.
+# BIST 100 listesi her çeyrek değişir: bir sonraki dönem 1 Nisan 2027'de başlar, listeyi o zaman güncelle.
 import sys
 import json
 import time
@@ -46,13 +46,13 @@ import urllib.request
 from zoneinfo import ZoneInfo
 import yfinance as yf
 
-BIST = ("AEFES AGHOL AHGAZ AKBNK AKCNS AKFYE AKSA AKSEN ALARK ALBRK ALTNY ANHYT ANSGR ARCLK ASELS "
-        "ASTOR AYGAZ BERA BIMAS BINHO BRSAN BRYAT BTCIM CANTE CCOLA CIMSA CVKMD CWENE DOAS DOHOL "
-        "ECILC ECZYT EGEEN EGGUB EKGYO ENERY ENJSA ENKAI ENTRA EREGL EUREN FENER FROTO GARAN GLRMK "
-        "GLYHO GRSEL GUBRF GWIND HALKB HEKTS ISCTR ISDMR ISMEN KARSN KATMR KCAER KCHOL KORDS KRDMD "
-        "LMKDC MAVI MGROS MPARK OBAMS ODAS OTKAR OYAKC PAHOL PETKM PGSUS RGYAS RYSAS SAHOL SASA "
-        "SISE SNGYO SOKM TABGD TAVHL TCELL TCKRC THYAO TKFEN TOASO TRALT TRENJ TRGYO TRMET TSKB "
-        "TTKOM TTRAK TUKAS TUPRS TURSG ULKER VAKBN VESTL YKBNK ZOREN").split()
+BIST = ("AEFES AGHOL AHGAZ AKBNK AKFYE AKSA AKSEN ALARK ALBRK ALTNY ANHYT ANSGR ARCLK ARDYZ ASELS "
+        "ATATP AYGAZ BERA BIMAS BINHO BRSAN BRYAT CANTE CCOLA CIMSA CVKMD CWENE DOAS DOHOL ECILC "
+        "EGGUB EKGYO ENERY ENJSA ENKAI ENTRA EREGL EUREN FENER FROTO GARAN GLRMK GLYHO GRSEL GSRAY "
+        "GUBRF GWIND HALKB HEKTS ISCTR ISMEN KARSN KCAER KCHOL KORDS KRDMD LMKDC MAVI MGROS MPARK "
+        "OBAMS ODAS ORZAX OYAKC PAHOL PETKM PGSUS RGYAS RYGYO RYSAS SAHOL SARKY SASA SISE SKBNK "
+        "SMRTG SNGYO SOKM TABGD TAVHL TCELL TCKRC THYAO TKFEN TOASO TRALT TRENJ TRGYO TRMET TSKB "
+        "TTKOM TTRAK TUKAS TUPRS TURSG ULKER VAKBN YEOTK YKBNK ZOREN").split()
 US = ("NVDA TSLA AMD PLTR COIN MSTR SMCI META AMZN MU HOOD SOFI AVGO NFLX ARM "
       "MRVL CRWD SHOP UBER RBLX AFRM RIVN MARA IONQ RKLB APP SNOW NET DKNG UPST").split()
 # Kripto: motor anahtarı -> Yahoo sembol adayları (ilk veri veren kullanılır)
